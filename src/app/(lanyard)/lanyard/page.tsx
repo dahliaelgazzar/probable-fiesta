@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LanyardNav, { LanyardLogo } from "@/components/lanyard/LanyardNav";
 import AudienceToggle from "@/components/lanyard/AudienceToggle";
+import HoursCalculator from "@/components/lanyard/HoursCalculator";
 
 const ticker = ["Proposals", "E-sign", "Run-of-show", "Deposits", "Vendor vault", "Sponsor decks", "Approvals", "Guest lists", "Recaps", "Rebooks"];
 
@@ -73,11 +74,14 @@ const setlist = [
   ["05", "Recap", "The report sends itself. Final invoice goes out. Rebook link included."],
 ];
 
-// Placeholder quotes for layout. Swap in real customer quotes before launch.
-const quotes = [
-  { q: "My clients think I hired an ops team. I hired Lanyard.", who: "Freelance producer", where: "Brooklyn, NY", c: "bg-lime" },
-  { q: "Sponsor deliverables used to live in 30 inboxes. Now it's one link per brand.", who: "Events lead, B2B SaaS", where: "London", c: "bg-pink" },
-  { q: "We cut proposal-to-deposit from 9 days to 2. That's the whole review.", who: "Agency founder", where: "Austin, TX", c: "bg-volt" },
+// Things every event person has heard. Not testimonials: the problems Lanyard exists to kill.
+const overheard = [
+  { q: "Who has the final final floor plan?", c: "bg-lime", r: "-rotate-2" },
+  { q: "Can you resend the deck? I can't find the email.", c: "bg-pink", r: "rotate-1" },
+  { q: "Finance wants to know what we got for the sponsorship.", c: "bg-volt", r: "-rotate-1" },
+  { q: "The caterer says their insurance expired yesterday?", c: "bg-flare", r: "rotate-2" },
+  { q: "Quick one. Can we add 80 guests?", c: "bg-chalk", r: "-rotate-1" },
+  { q: "Did the client ever sign the contract??", c: "bg-lime", r: "rotate-1" },
 ];
 
 const tiers = [
@@ -170,7 +174,7 @@ function HeroBadge() {
         No more reply-all
       </span>
       <span className="sticker absolute -right-2 -bottom-6 rotate-6 rounded-lg bg-volt px-3 py-2 font-mono text-xs font-bold text-ink uppercase sm:-right-10">
-        Paid in 2 days ✓
+        Deposit landed ✓
       </span>
     </div>
   );
@@ -205,12 +209,12 @@ export default function LanyardHome() {
               <span className="font-semibold text-chalk">one link</span> instead of 400 emails.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="#pricing"
+              <Link
+                href="/lanyard/join"
                 className="rounded-full bg-lime px-8 py-4 font-mono text-sm font-bold tracking-widest text-ink uppercase transition-transform hover:-rotate-2 hover:scale-105"
               >
                 Get your pass, it&apos;s free
-              </a>
+              </Link>
               <Link
                 href="/lanyard/portal"
                 className="rounded-full border-2 border-chalk/30 px-8 py-4 font-mono text-sm font-bold tracking-widest uppercase transition-colors hover:border-pink hover:text-pink"
@@ -321,21 +325,34 @@ export default function LanyardHome() {
         </div>
       </section>
 
-      {/* QUOTES */}
+      {/* OVERHEARD */}
       <section className="mx-auto max-w-7xl px-5 pb-28">
-        <div className="grid gap-6 md:grid-cols-3">
-          {quotes.map((q, i) => (
-            <figure
-              key={q.who}
-              className={`${q.c} sticker rounded-3xl p-8 text-ink ${i === 1 ? "md:translate-y-8 md:rotate-1" : i === 0 ? "-rotate-1" : "rotate-[-0.5deg]"}`}
-            >
-              <blockquote className="font-display text-3xl leading-tight uppercase">“{q.q}”</blockquote>
-              <figcaption className="mt-6 font-mono text-xs uppercase">
-                {q.who} · {q.where}
-              </figcaption>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="font-display text-5xl leading-[0.9] uppercase sm:text-7xl">
+            Overheard
+            <br />
+            <span className="stroke-text">backstage</span>
+          </h2>
+          <p className="max-w-sm text-chalk/60">If you&apos;ve heard three of these this week, Lanyard was made for you. Each one is a feature now.</p>
+        </div>
+        <div className="mt-12 flex flex-wrap justify-center gap-5">
+          {overheard.map((o) => (
+            <figure key={o.q} className={`${o.c} ${o.r} sticker max-w-xs rounded-3xl p-6 text-ink transition-transform hover:scale-105 hover:rotate-0`}>
+              <blockquote className="font-display text-2xl leading-tight uppercase sm:text-3xl">“{o.q}”</blockquote>
             </figure>
           ))}
         </div>
+      </section>
+
+      {/* CALCULATOR */}
+      <section id="calculator" className="mx-auto max-w-7xl px-5 pb-28">
+        <p className="font-mono text-xs tracking-widest text-pink uppercase">Do the math</p>
+        <h2 className="mt-4 mb-10 font-display text-5xl leading-[0.9] uppercase sm:text-7xl">
+          How many weekends is
+          <br />
+          admin <span className="text-pink">eating?</span>
+        </h2>
+        <HoursCalculator />
       </section>
 
       {/* PRICING */}
@@ -373,14 +390,14 @@ export default function LanyardHome() {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href="#"
+                <Link
+                  href="/lanyard/join"
                   className={`mt-8 rounded-full py-4 text-center font-mono text-sm font-bold tracking-widest uppercase transition-transform hover:scale-[1.03] ${
                     t.hot ? "bg-ink text-lime" : "bg-chalk text-ink"
                   }`}
                 >
                   {t.cta}
-                </a>
+                </Link>
               </div>
             ))}
           </div>
@@ -396,9 +413,9 @@ export default function LanyardHome() {
             in 4 minutes.
           </h2>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a href="#pricing" className="sticker rounded-full bg-ink px-10 py-5 font-mono text-sm font-bold tracking-widest text-lime uppercase transition-transform hover:-rotate-2">
+            <Link href="/lanyard/join" className="sticker rounded-full bg-ink px-10 py-5 font-mono text-sm font-bold tracking-widest text-lime uppercase transition-transform hover:-rotate-2">
               Get your pass
-            </a>
+            </Link>
             <Link href="/lanyard/portal" className="rounded-full border-2 border-ink px-10 py-5 font-mono text-sm font-bold tracking-widest uppercase transition-colors hover:bg-ink hover:text-pink">
               See the demo
             </Link>

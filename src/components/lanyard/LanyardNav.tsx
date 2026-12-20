@@ -40,12 +40,12 @@ export default function LanyardNav() {
           >
             Live demo →
           </Link>
-          <a
-            href="/lanyard#pricing"
+          <Link
+            href="/lanyard/join"
             className="rounded-full bg-lime px-5 py-2.5 font-mono text-xs font-bold tracking-widest text-ink uppercase transition-transform hover:-rotate-2 hover:scale-105"
           >
             Get your pass
-          </a>
+          </Link>
         </div>
       </nav>
     </header>
