@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dahlia's 2027 oracle</title>
+<meta name="claude:search" content="A personal 2027 guidance dashboard that combines a Pisces birth chart, Pythagorean numerology, Human Design and the year's moon cycles. Visitors check today's moon and personal month, run a yes/no decision compass for business choices, browse a month-by-month 2027 timeline of eclipses and retrogrades, and pull goddess-style oracle cards. Dark lapis night sky with gold and turquoise, like an astrology planner or tarot app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+Egyptian+Hieroglyphs&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1440;--deep:#060c2b;--panel:#111d55;--line:#25357a;--ink:#f3eedd;--soft:#b9bfdc;--gold:#e8b84a;--teal:#2fd4c2;--rose:#ff6f91}
+:root[data-theme=light]{color-scheme:light;--bg:#f4efe2;--deep:#e9e1cc;--panel:#fffaf0;--line:#d8cdb0;--ink:#16204d;--soft:#4a5275;--gold:#a8740c;--teal:#0f8a7e;--rose:#c42a55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}h3{font-size:22px}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.lede{color:var(--soft);max-width:68ch;margin:6px 0 24px}
+.scroll{overflow-x:auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-block:8px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:99px;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:none}
+@media(max-width:900px){nav{position:static}}
+/* hero */
+.hero{background:radial-gradient(ellipse at 75% 40%,#1d2f86 0%,var(--bg) 60%);padding:40px 0 48px;border:0}
+:root[data-theme=light] .hero{background:radial-gradient(ellipse at 75% 40%,#fff 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kicker{color:var(--gold);font-size:15px;margin-bottom:10px}
+.hero p.big{font-size:19px;max-width:56ch;color:var(--soft)}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:28px;color:var(--gold);line-height:1.1}
+.stat span{font-size:14px;color:var(--soft)}
+.moonbox{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.moonbox svg{width:100%;height:100%}
+.moonlabel{text-align:center;color:var(--soft);font-size:14px;margin-top:-6px}
+/* id grid */
+.ids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.id{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.id .t{font-size:14px;color:var(--soft)}
+.id .v{font-family:Marcellus,serif;font-size:26px;color:var(--gold);margin:2px 0 6px;line-height:1.15}
+.id p{margin:0;font-size:15px}
+.flag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--rose) 20%,transparent);color:var(--rose);margin-top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px}
+@media(max-width:820px){.compass{grid-template-columns:minmax(0,1fr)}}
+.q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.q label{flex:1}.q small{display:block;color:var(--soft);font-size:13px}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:none}
+.seg button{background:none;border:0;color:var(--ink);font:inherit;font-size:14px;min-width:56px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#16204d;font-weight:700}
+.seg button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
+input:focus-visible{outline:2px solid var(--teal)}
+.verdict{background:var(--deep);border:1px solid var(--gold);border-radius:18px;padding:22px;position:sticky;top:80px;align-self:start}
+.verdict .score{font-family:Marcellus,serif;font-size:52px;color:var(--gold);line-height:1}
+.meter{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold),var(--teal));transition:width .3s}
+.verdict h3{margin:8px 0}
+.verdict ul{padding-left:18px;margin:10px 0 0;font-size:15px;color:var(--soft)}
+/* timeline */
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.mo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.mo.now{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.mo header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mo .pm{font-family:Marcellus,serif;font-size:34px;color:var(--gold);line-height:1}
+.mo .pm small{font-size:13px;color:var(--soft);font-family:Outfit,sans-serif;display:block;text-align:right}
+.mo .theme{font-weight:700}
+.mo ul{list-style:none;padding:0;margin:0;font-size:14px;color:var(--soft)}
+.mo li{padding:3px 0}
+.mo li.ecl{color:var(--rose);font-weight:500}
+.mo .move{font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+.mo .card{font-size:14px;color:var(--teal)}
+.yearbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:0 0 22px}
+.yearbar div{height:46px;border-radius:8px;background:var(--panel);display:flex;align-items:flex-end;justify-content:center;font-size:12px;color:var(--soft);padding-bottom:3px;position:relative;border:1px solid var(--line)}
+.yearbar div i{position:absolute;inset:auto 0 0 0;background:var(--gold);opacity:.7;border-radius:0 0 7px 7px}
+.yearbar div.e{border-color:var(--rose)}
+.yearbar div.r::after{content:"";position:absolute;top:5px;left:50%;width:18px;margin-left:-9px;height:3px;border-radius:2px;background:var(--teal)}
+.legend{font-size:13px;color:var(--soft);margin:-12px 0 20px}
+.legend b{color:var(--rose);font-weight:500}.legend em{color:var(--teal);font-style:normal}
+/* moons table */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500;font-size:14px}
+tr.past td{opacity:.5}tr.ecl td:first-child{color:var(--rose)}
+.ph{font-size:20px;color:var(--gold)}
+/* wisdom */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+blockquote{margin:0;background:var(--panel);border-radius:16px;padding:20px;border:1px solid var(--line)}
+blockquote p{font-family:Marcellus,serif;font-size:21px;line-height:1.3;margin:0 0 10px}
+blockquote footer{font-size:14px;color:var(--soft)}
+/* oracle */
+.oracle{background:var(--deep)}
+.spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:700px){.spread{grid-template-columns:minmax(0,1fr)}}
+.oc{background:linear-gradient(160deg,var(--panel),var(--deep));border:1px solid var(--gold);border-radius:18px;padding:22px;min-height:300px;display:flex;flex-direction:column;gap:8px}
+.oc .pos{font-size:13px;color:var(--soft)}
+.oc .glyph{font-size:46px;color:var(--gold);line-height:1;font-family:"Noto Sans Egyptian Hieroglyphs",serif}.card{font-family:Outfit,"Noto Sans Egyptian Hieroglyphs",sans-serif}
+.oc h3{color:var(--gold)}
+.oc .act{margin-top:auto;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.oc.back{align-items:center;justify-content:center;color:var(--soft);text-align:center}
+.btn{font:inherit;font-weight:700;background:var(--gold);color:#16204d;border:0;border-radius:99px;padding:12px 22px;min-height:44px;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px}
+summary{cursor:pointer;font-weight:500}
+.fine{font-size:14px;color:var(--soft)}
+footer.end{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Pisces sun · Ruling number 10 · Manifesting Generator · Cairo, sunrise</div>
+      <h1>2027 is your 5 year: break free, but stand on the structure you built in 2026.</h1>
+      <p class="big">Your astrology, Jessica Cerato's numerology and your Human Design, all in one place, set to the moon. Use it before you say yes to a stage, a client, a partner or a pivot.</p>
+      <div class="today" id="today"></div>
+    </div>
+    <div>
+      <div class="moonbox"><svg id="moon" viewBox="0 0 400 400" role="img" aria-label="Tonight's moon phase"></svg></div>
+      <div class="moonlabel" id="moonlabel"></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#codes">Your cosmic codes</a><a href="#compass">Decision compass</a><a href="#year">2027 month by month</a><a href="#moons">Moon calendar</a><a href="#jessica">Jessica's wisdom</a><a href="#oracle">Isis oracle</a><a href="#notes">Sources</a>
+</div></nav>
+
+<main>
+<section id="codes"><div class="wrap">
+  <h2>Your cosmic codes</h2>
+  <p class="lede">Born Feb 28, 1969, around 7:30 am in Cairo. Your birth certificate says March 1, a classic Egyptian paperwork twist that Jessica clocked too. Everything here uses the 28th, your real birthday.</p>
+  <div class="ids" id="ids"></div>
+</div></section>
+
+<section id="compass"><div class="wrap">
+  <h2>Decision compass: should I say yes?</h2>
+  <p class="lede">Built for the moments that matter: the keynote offer, the agency partnership, the Academy launch, the new hire. It runs your Generator gut, your emotional wave, Jessica's 10 of Hearts warning and today's sky. Answer honestly, babe.</p>
+  <div class="compass">
+    <div>
+      <label for="what" class="fine">What's the decision?</label>
+      <input type="text" id="what" placeholder="e.g. Keynote + empowerment hub at a Toronto conference in May">
+      <div id="qs"></div>
+    </div>
+    <aside class="verdict" aria-live="polite" id="verdict"></aside>
+  </div>
+</div></section>
+
+<section id="year"><div class="wrap">
+  <h2>2027 month by month</h2>
+  <p class="lede">Personal Year 5 inside a Universal Year 11. Freedom, travel, reinvention and more visibility than you've had in a decade. The trap Jessica named is impulsiveness, so each month gives you one move to make and one card to carry.</p>
+  <div class="yearbar" id="yearbar" aria-hidden="true"></div>
+  <p class="legend">Bar height = personal month number · <b>red outline</b> = eclipse month · <em>teal tick</em> = Mercury retrograde</p>
+  <div class="months" id="months"></div>
+</div></section>
+
+<section id="moons"><div class="wrap">
+  <h2>Moon calendar 2027</h2>
+  <p class="lede">Every new and full moon, shown in your own time zone, with what it lights up in your chart (Aries rising houses) and a ritual you can use at work. New moons are for seeding, full moons are for revealing, closing and celebrating.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Moon</th><th>Where</th><th>In your chart</th><th>Ritual for an event pro</th></tr></thead><tbody id="moonrows"></tbody></table></div>
+</div></section>
+
+<section id="jessica"><div class="wrap">
+  <h2>What Jessica saw in your numbers</h2>
+  <p class="lede">From your one-to-one reading with Jessica Cerato (Pythagorean numbers plus the Cards of Destiny), saved in Drive as "dahlia numerology". These are the lines that still steer the ship in 2027.</p>
+  <div class="quotes" id="quotes"></div>
+  <details><summary>Your full energy grid, explained</summary>
+  <div class="scroll"><table class="stack" style="margin-top:12px"><thead><tr><th>Number</th><th>What it means for you</th><th>2027 use</th></tr></thead><tbody id="grid"></tbody></table></div>
+  </details>
+</div></section>
+
+<section id="oracle" class="oracle"><div class="wrap">
+  <h2>The Isis oracle</h2>
+  <p class="lede">Isis gathered what was scattered, learned the secret name of Ra by asking for it, and spread her wings over what she loved. These are original cards in her energy, written for your chart. Pull one for the day, or lay out three for a big decision.</p>
+  <div class="row">
+    <button class="btn" id="draw1">Today's card</button>
+    <button class="btn ghost" id="draw3">Three-card spread</button>
+    <button class="btn ghost" id="copy">Copy my reading</button>
+    <span class="fine" id="copied" aria-live="polite"></span>
+  </div>
+  <div class="spread" id="spread"></div>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <h2>Sources, and what to double-check</h2>
+  <div id="notesbody" class="fine" style="font-size:15px;max-width:80ch"></div>
+</div></section>
+</main>
+
+<footer class="end"><div class="wrap">Guidance for reflection and fun, not a crystal-ball guarantee. Your intuition outranks every chart on this page. Moon times calculated with an astronomy library and shown in your browser's time zone.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- data ---------- */
+const IDS=[
+ {t:'Sun',v:'Pisces 9°',p:'The empath-visionary. You feel the room before you walk in, which is why your activations land.'},
+ {t:'Moon',v:'Cancer 23°',p:'Your team is your family. Safety and belonging fuel you; emotional honesty is your power move.'},
+ {t:'Rising',v:'Aries 2°',p:'You arrive first and start the fire. Right on the cusp: born before about 7:20 am makes it late Pisces.',f:'Birth-time sensitive'},
+ {t:'Big signatures',v:'Venus + Saturn in Aries',p:'Bold taste with staying power. Jupiter and Uranus in Libra: luck through partners and wild collabs. Mars in Sagittarius: the stage and the plane ticket.'},
+ {t:'Ruling number',v:'10',p:'The hummingbird. The zero is your spiritual sixth sense, so trust what you can feel but can\'t see yet. Built for many eras, not one lane.'},
+ {t:'Purpose card',v:'10 of Clubs',p:'The card of communication and shared wisdom, and it amplifies your 10. Your job is sharing what you know, out loud and unscripted.'},
+ {t:'2027 personal year',v:'5',p:'Freedom, change, movement, visibility. Built on the 4 discipline of 2026. On the March 1 date it reads 6: love and responsibility.'},
+ {t:'Life season',v:'Season of 9, since 2022',p:'Your fourth nine-year season. Mirror, lighthouse, potential. You hold the mirror up so emerging pros see what is possible.'},
+ {t:'Human Design',v:'Manifesting Generator',p:'Respond, don\'t initiate cold. Your gut\'s "uh-huh" is the green light. Then inform people before you sprint, and skip steps with joy.'},
+ {t:'Profile + authority',v:'4/1 · Emotional',p:'Your network is your net worth (4) and research is your foundation (1). If your Solar Plexus is defined, there is no truth in the now: sleep on big yeses.',f:'Calculated here, confirm on your chart'}
+];
+
+const L=[ // lunations, UTC
+ ['2026-12-24T01:28Z','full','2° Cancer','4th: home, kids, roots','Close 2026 with gratitude notes to the team who carried you.'],
+ ['2027-01-07T20:24Z','new','17° Capricorn','10th: career, reputation','Write the three stages you want to own in 2027. Pitch the first one this week.'],
+ ['2027-01-22T12:17Z','full','2° Leo','5th: creativity, stage, play','Post the unscripted car video. Let them experience you.'],
+ ['2027-02-06T15:56Z','new','17° Aquarius','11th: community, audience','Annular solar eclipse. Seed the Academy community: invite 10 super fans in by name.',1],
+ ['2027-02-20T23:23Z','full','2° Virgo','6th: systems, health, team ops','Lunar eclipse. Release a tool, process or retainer that drains you.',1],
+ ['2027-03-08T09:29Z','new','17° Pisces','12th: spirit, rest, the unseen','Birthday-season new moon. Ask your guides explicitly for a sign, then watch for feathers.'],
+ ['2027-03-22T10:43Z','full','1° Libra','7th: partners, clients','Review every partnership: still aligned, or too transactional?'],
+ ['2027-04-06T23:51Z','new','16° Aries','1st: identity, new chapter','Your personal new year. Refresh your speaker reel, headshots, bio.'],
+ ['2027-04-20T22:27Z','full','0° Scorpio','8th: money from others, sponsors','Sponsor and investor conversations reveal who\'s really in.'],
+ ['2027-05-06T10:58Z','new','15° Taurus','2nd: income, values, pricing','Set new rates. A 10 doesn\'t discount her genius.'],
+ ['2027-05-20T10:58Z','full','29° Scorpio','8th: shared resources','Finish what you started in April with sponsors. Sign or let go.'],
+ ['2027-06-04T19:40Z','new','13° Gemini','3rd: content, video, short trips','Start a weekly video series. Uranus is in this house too: experiment wildly.'],
+ ['2027-06-19T00:44Z','full','27° Sagittarius','9th: travel, teaching, publishing','Teach on a big stage or announce the Academy curriculum.'],
+ ['2027-07-04T03:01Z','new','11° Cancer','4th: home, family, base','Reset your home base and your inner circle before the eclipse summer.'],
+ ['2027-07-18T15:44Z','full','25° Capricorn','10th: career peak','Penumbral lunar eclipse. A career chapter completes; take the bow.',1],
+ ['2027-08-02T10:05Z','new','9° Leo','5th: spotlight, creation, kids','TOTAL solar eclipse, longest totality over Luxor, Egypt. Plant your boldest creative intention.',1],
+ ['2027-08-17T07:28Z','full','24° Aquarius','11th: community, network','Penumbral lunar eclipse. See who shows up for you; thank them publicly.',1],
+ ['2027-08-31T17:41Z','new','8° Virgo','6th: daily work, team','Hire or restructure. Put the 4 structure under the 5 freedom.'],
+ ['2027-09-15T23:03Z','full','22° Pisces','12th, on your sign','Harvest moon in Pisces. Rest, then receive the recognition Jessica saw coming.'],
+ ['2027-09-30T02:36Z','new','6° Libra','7th: partners','Seed one dream partnership. Ask clearly for what you want from it.'],
+ ['2027-10-15T13:46Z','full','21° Aries','1st, on your Venus + Saturn','Your worth moon. Raise prices or renegotiate. (Mercury retrograde: sign after Oct 29.)'],
+ ['2027-10-29T13:36Z','new','5° Scorpio','8th: depth, money, power','Mercury goes direct. Now sign the contract.'],
+ ['2027-11-14T03:25Z','full','21° Taurus','2nd: money','Count the year\'s wins in real numbers. Celebrate before you plan.'],
+ ['2027-11-28T03:24Z','new','5° Sagittarius','9th: vision, travel','Write the 2028 vision (a 6 year: love, home, community).'],
+ ['2027-12-13T16:08Z','full','21° Gemini','3rd: voice, content','Publish your year-in-review video. Unedited is the magic.'],
+ ['2027-12-27T20:12Z','new','5° Capricorn','10th: legacy','Pick the one stage you\'ll be known for in 2028.'],
+ ['2028-01-12T04:03Z','full','21° Cancer','4th, near your Moon','Feelings land. Honour them, then rest.']
+];
+
+const RX=[['2027-02-10','2027-03-04','Pisces / Aquarius'],['2027-06-11','2027-07-05','Cancer / Gemini'],['2027-10-08','2027-10-29','Scorpio / Libra']];
+
+const CARDS=[
+ {g:'𓋹',n:'The Ankh',m:'Life wants to move through you, not around you. You were not built to shrink.',a:'Say yes to the stage that scares you a little.'},
+ {g:'𓊨',n:'The Throne',m:'Isis is the throne. You don\'t wait to be crowned; you are the seat of power.',a:'Lead the meeting. Set the agenda. Name your price first.'},
+ {g:'𓎬',n:'The Knot of Isis',m:'Protection comes from structure. Tie the knot before you take the leap.',a:'Contract, scope and boundaries before the creative fun.'},
+ {g:'𓆣',n:'The Scarab',m:'Khepri rolls the sun up every morning. You were born at sunrise for a reason: begin again, daily.',a:'Launch the small version today. Polish later.'},
+ {g:'𓋞',n:'The Sistrum',m:'Shake it. Sound clears the stuck energy. Joy is a strategy, not a reward.',a:'Bring music, play and surprise into your next activation.'},
+ {g:'𓇼',n:'Sopdet, the Star',m:'When Isis\'s star rose before dawn, the Nile flooded and the land grew rich. Your season of abundance follows your season of waiting.',a:'Keep your lighthouse on, even when no ships are visible.'},
+ {g:'𓂀',n:'The Eye',m:'You see the potential in people before they do. That is a gift, and it is not your job to force it.',a:'Hold the mirror up for one emerging pro this week, then let go.'},
+ {g:'𓆸',n:'The Lotus',m:'The lotus rises clean from the mud. Everything you\'ve walked through is the soil of your message.',a:'Share one real story, not a polished one.'},
+ {g:'𓅓',n:'The Wings',m:'Isis spreads her wings to breathe life back in. Shelter others, and let yourself be sheltered too.',a:'Ask explicitly for help with one thing. Name it.'},
+ {g:'𓁹',n:'The Secret Name',m:'Isis gained her power by asking Ra for his true name. Power comes to those who ask directly.',a:'Make the ask: the referral, the fee, the intro, the yes.'},
+ {g:'𓇳',n:'Hathor\'s Mirror',m:'Beauty and pleasure are holy. Your double nines mirror the world back; make sure you see yourself in it too.',a:'Celebrate a win before chasing the next one.'},
+ {g:'𓈗',n:'The Inundation',m:'The flood isn\'t chaos; it\'s delivery. More is coming than you can plan for.',a:'Build capacity: a hire, a system, a partner, before you need it.'},
+ {g:'𓏏',n:'The Gathering',m:'Isis searched the whole land and gathered every scattered piece. Wholeness is made, not found.',a:'Pull your many eras into one story on your About page.'},
+ {g:'𓇯',n:'The Veil',m:'Not everything is meant to be seen yet. Some magic needs the dark to grow.',a:'Keep the new idea private until it has roots.'},
+ {g:'𓃭',n:'The Lioness',m:'Sekhmet walks beside Isis. Your fire protects what you love; let it.',a:'Say no to the client who makes you smaller.'},
+ {g:'𓊹',n:'The Temple',m:'Your body is the temple your genius lives in. A tired priestess casts weak spells.',a:'Block recovery time after every big event. Non-negotiable.'}
+];
+
+const MONTHS=[
+ {m:'January',pm:6,theme:'Team, care, responsibility',sky:['New moon Jan 7, Capricorn (career)','Full moon Jan 22, Leo (stage)'],move:'Lock your 2027 speaking calendar and look after your crew. A 6 month rewards care: retention chats, thank-yous, a team offsite.',c:1},
+ {m:'February',pm:7,theme:'Inner wisdom, research, pause',sky:['Annular solar eclipse Feb 6, Aquarius','Mercury retrograde Feb 10 to Mar 4','Lunar eclipse Feb 20, Virgo','Your solar return Feb 28'],e:1,r:1,move:'Research, audit and re-record, but don\'t sign big contracts until March 4. Human Design teachers flag a "new paradigm" starting this month: watch, don\'t rush.',c:13},
+ {m:'March',pm:8,theme:'Power, money, the ask',sky:['New moon Mar 8, Pisces (your season)','Full moon Mar 22, Libra (partners)'],move:'Jessica\'s 8 lesson: people won\'t offer help because you look like you\'ve got it. Ask explicitly for referrals, sponsors and the fee you want.',c:9},
+ {m:'April',pm:9,theme:'Completion, release, the mirror',sky:['New moon Apr 6, Aries (your new year)','Full moon Apr 20, Scorpio (sponsors)'],move:'Retire an offer that served the old era. Thrift-store rule: it\'s still valuable, just not for you now. Refresh your reel and bio.',c:10},
+ {m:'May',pm:10,theme:'New start + the zero\'s intuition',sky:['New moon May 6, Taurus (income)','Full moon May 20, Scorpio'],move:'Your ruling number as a month: jump into the black hole. Launch the new thing and reprice to match it.',c:3},
+ {m:'June',pm:11,theme:'Illumination, intuition, stage',sky:['New moon Jun 4, Gemini (content)','Mercury retrograde Jun 11 to Jul 5','Full moon Jun 19, Sagittarius (teaching)'],r:1,move:'Master-number month. Film content and teach big before June 11; after that, avoid switching platforms or event tech.',c:6},
+ {m:'July',pm:3,theme:'Expression, joy, play',sky:['New moon Jul 4, Cancer (home)','Penumbral lunar eclipse Jul 18, Capricorn','Jupiter moves into Virgo around Jul 27'],e:1,move:'Lead with play: community activations, live shows, collabs. Jupiter shifts from spotlight (Leo) to systems (Virgo) late month.',c:4},
+ {m:'August',pm:4,theme:'Structure, foundations, boundaries',sky:['TOTAL solar eclipse Aug 2, Leo, totality over Luxor','Isis\'s star Sirius returns to the Egyptian dawn','Penumbral lunar eclipse Aug 17, Aquarius'],e:1,move:'The eclipse of the century crosses your homeland. Build the container: Academy curriculum, contracts, team roles. Protect your table so there\'s a seat for you.',c:5},
+ {m:'September',pm:5,theme:'Double five: peak freedom',sky:['New moon Aug 31, Virgo (work)','Full moon Sep 15, Pisces (your sign)','New moon Sep 30, Libra (partners)'],move:'The 5 inside a 5 year: the big pivot, the travel, the reinvention. Recognition arrives. Let it go to your heart, not your head.',c:8},
+ {m:'October',pm:6,theme:'Love, value, community',sky:['Mercury retrograde Oct 8 to Oct 29','Full moon Oct 15, Aries, on your Venus + Saturn','New moon Oct 29, Scorpio'],r:1,move:'Your worth moon. Renegotiate and raise rates, then sign after Oct 29. Watch the 10 of Hearts warning: partners who make it transactional.',c:14},
+ {m:'November',pm:7,theme:'Reflection, study, retreat',sky:['Full moon Nov 14, Taurus (money)','New moon Nov 28, Sagittarius (vision)'],move:'Retreat and integrate. Gather your 2027 wins into one story. Draft the 2028 vision.',c:12},
+ {m:'December',pm:8,theme:'Harvest, money, authority',sky:['Full moon Dec 13, Gemini (voice)','New moon Dec 27, Capricorn (legacy)'],move:'Close deals, collect what you\'re owed, and make the big ask for 2028. Then celebrate like the lighthouse you are.',c:11}
+];
+
+const QUOTES=[
+ ['What some might call flightiness is actually your superpower. Society is not your guide; your intuition is.','On your hummingbird 10'],
+ ['You must allow people to experience you to get you.','Why video and live beat writing for you'],
+ ['You have to ask for what it is you want, and be explicit.','The 8 lesson: people want to help'],
+ ['Can I give up good for the potential of great?','On evolving into a new era'],
+ ['From the four comes the five. Discipline creates freedom.','Your 2027 recipe, set up in 2026'],
+ ['Even if you don\'t see any ships today, don\'t turn off your lighthouse.','The double nines']
+];
+
+const GRID=[
+ ['10 (ruling)','Hummingbird energy. The zero adds a strong sixth sense. Many eras, many people.','Pivot without apology; trust hunches you can\'t yet prove.'],
+ ['10 of Clubs (purpose)','Communication and shared wisdom. Amplifies your 10.','Speak, teach, host. Unscripted beats edited.'],
+ ['Double 9s','The mirror and the lighthouse: you see others\' potential. Shadow: very high expectations.','Mentor emerging pros; celebrate yourself too.'],
+ ['Double 2s','Strong intuition, a natural mediator who sees both sides.','Broker partnerships; facilitate the hard conversations.'],
+ ['8','Independence. People assume you don\'t need help.','Ask explicitly in March and December, your 8 months.'],
+ ['6','The third eye and the Reese\'s cup: combining things others won\'t.','Mash-up formats: tech + wellness + branding in one activation.'],
+ ['Empty arrow','The arrow of curiosity, or "find out yourself". Lessons by doing.','Share the risks and failures as content; that\'s your gold.'],
+ ['Even mind and heart','Three numbers on the mental plane, three on the emotional.','Let head and heart both vote on big decisions.']
+];
+
+/* ---------- helpers ---------- */
+const now=new Date();
+const lun=L.map(x=>({d:new Date(x[0]),k:x[1],deg:x[2],h:x[3],rit:x[4],e:!!x[5]}));
+const fmtD=d=>d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const fmtT=d=>d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const red=n=>{while(n>11)n=String(n).split('').reduce((a,b)=>a+ +b,0);return n};
+const digits=s=>String(s).split('').reduce((a,b)=>a+ +b,0);
+const pYear=y=>red(2+8+2+digits(y));
+const pMonth=(y,m)=>red(pYear(y)+m);
+const PNAME={1:'new beginnings',2:'connection, patience',3:'expression, joy',4:'structure, foundations',5:'freedom, change',6:'love, responsibility',7:'reflection, wisdom',8:'power, money, asking',9:'completion, release',10:'new start with intuition',11:'illumination'};
+const SYN=29.530588*864e5;
+const prevNew=lun.filter(x=>x.k==='new'&&x.d<=now).pop();
+const base=prevNew?prevNew.d:new Date('2026-12-09T00:51Z');
+const age=(((now-base)%SYN)+SYN)%SYN/SYN; // 0..1
+const phaseName=a=>a<.03||a>.97?'New moon':a<.22?'Waxing crescent':a<.28?'First quarter':a<.47?'Waxing gibbous':a<.53?'Full moon':a<.72?'Waning gibbous':a<.78?'Last quarter':'Waning crescent';
+const phaseDo=a=>a<.03||a>.97?'Seed it. Set intentions, don\'t launch.':a<.47?'Build and pitch. Momentum is with you.':a<.53?'Reveal, decide, celebrate.':'Edit, cut, release, rest.';
+const inRx=d=>RX.find(r=>d>=new Date(r[0]+'T00:00')&&d<=new Date(r[1]+'T23:59'));
+const nextL=lun.find(x=>x.d>now);
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const dayKey=`${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+const todayCard=CARDS[hash(dayKey)%CARDS.length];
+
+/* ---------- hero ---------- */
+const y=now.getFullYear(),pm=pMonth(y,now.getMonth()+1),py=pYear(y);
+const rx=inRx(now);
+const daysTo27=Math.ceil((new Date(2027,0,1)-now)/864e5);
+$('#today').innerHTML=[
+ [phaseName(age),phaseDo(age)],
+ [`PY ${py} · PM ${pm}`,`Personal year ${py} (${PNAME[py]}), month ${pm}: ${PNAME[pm]}`],
+ [nextL?(nextL.k==='new'?'New':'Full')+' '+nextL.d.toLocaleDateString(undefined,{month:'short',day:'numeric'}):'—',nextL?`Next moon, ${esc(nextL.deg)}${nextL.e?', eclipse':''}`:''],
+ rx?['Mercury Rx',`Until ${rx[1]}. Re-do, don't sign.`]:(daysTo27>0?[daysTo27+' days','until your 5 year begins']:[esc(todayCard.n),'Today\'s Isis card'])
+].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+{ // moon drawing
+ const svg=$('#moon'),R=120,cx=200,cy=200;
+ const ill=(1-Math.cos(2*Math.PI*age))/2, waxing=age<.5;
+ const k=Math.cos(2*Math.PI*age); // terminator x scale
+ const sweepOuter=waxing?1:0;
+ const rx2=Math.abs(k)*R;
+ const sweepT=(waxing?(k>0?0:1):(k>0?1:0));
+ const lit=`M${cx},${cy-R} A${R},${R} 0 0 ${sweepOuter} ${cx},${cy+R} A${rx2},${R} 0 0 ${sweepT} ${cx},${cy-R}Z`;
+ let ticks='';for(let i=0;i<12;i++){const a=i/12*2*Math.PI-Math.PI/2,x1=cx+170*Math.cos(a),y1=cy+170*Math.sin(a),x2=cx+184*Math.cos(a),y2=cy+184*Math.sin(a),tx=cx+196*Math.cos(a),ty=cy+196*Math.sin(a);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--gold)" stroke-width="2"/>`}
+ const wing=s=>`<g transform="translate(${cx},${cy+40}) scale(${s},1)" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".7"><path d="M14,0 C60,-10 120,-60 170,-130"/><path d="M14,12 C70,6 130,-30 178,-92"/><path d="M14,24 C80,22 140,0 180,-54"/><path d="M14,36 C80,40 140,30 176,-16"/><path d="M14,48 C70,56 120,58 160,30"/></g>`;
+ svg.innerHTML=`<defs><radialGradient id="mg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff4cf"/><stop offset="1" stop-color="#e8b84a"/></radialGradient></defs>
+ <circle cx="${cx}" cy="${cy}" r="176" fill="none" stroke="var(--line)" stroke-width="1"/>${ticks}${wing(1)}${wing(-1)}
+ <circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--deep)" stroke="var(--line)"/>
+ <path d="${lit}" fill="url(#mg)"/>
+ <text x="${cx}" y="${cy+R+50}" text-anchor="middle" fill="var(--gold)" font-family="Noto Sans Egyptian Hieroglyphs,serif" font-size="30">𓋹</text>`;
+ $('#moonlabel').textContent=`${phaseName(age)} · ${Math.round(ill*100)}% lit tonight`;
+}
+
+/* ---------- ids ---------- */
+$('#ids').innerHTML=IDS.map(i=>`<div class="id"><div class="t">${esc(i.t)}</div><div class="v">${esc(i.v)}</div><p>${esc(i.p)}</p>${i.f?`<span class="flag">${esc(i.f)}</span>`:''}</div>`).join('');
+
+/* ---------- compass ---------- */
+const QS=[
+ {id:'q1',t:'Did this come TO me?',s:'Manifesting Generator: respond, don\'t chase. An invite, an inbound or a sign counts.',w:2},
+ {id:'q2',t:'Gut says "uh-huh"?',s:'The sacral sound before your brain argues. Not "I should".',w:3},
+ {id:'q3',t:'Slept on it, felt it on a high AND a low day?',s:'Emotional clarity. Still a yes after the wave = real yes.',w:2},
+ {id:'q4',t:'Does it serve the empowerment mission?',s:'Especially the next generation of event pros.',w:2},
+ {id:'q5',t:'Free of transactional vibes or a stakeholder who could bend it?',s:'Jessica\'s 10 of Hearts warning.',w:2},
+ {id:'q6',t:'Have I asked explicitly for what I want in it?',s:'Fee, title, support, terms. The 8 lesson.',w:1},
+ {id:'q7',t:'Is there structure under the freedom?',s:'Contract, team, timeline: the 4 that lets the 5 fly.',w:1}
+];
+const ans={};
+try{Object.assign(ans,JSON.parse(localStorage.getItem('oracle-ans')||'{}'))}catch(e){}
+$('#qs').innerHTML=QS.map(q=>`<div class="q"><label id="${q.id}-l">${esc(q.t)}<small>${esc(q.s)}</small></label><div class="seg" role="group" aria-labelledby="${q.id}-l"><button data-q="${q.id}" data-v="1" aria-pressed="false">Yes</button><button data-q="${q.id}" data-v="0" aria-pressed="false">No</button></div></div>`).join('');
+function verdict(){
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(ans[b.dataset.q]===+b.dataset.v)));
+ const max=QS.reduce((a,q)=>a+(q.id in ans?q.w:0),0)||1;
+ const done=QS.filter(q=>q.id in ans).length;
+ let s=QS.reduce((a,q)=>a+(ans[q.id]===1?q.w:0),0);
+ const pct=Math.round(s/max*100);
+ const gutNo=ans.q2===0, wave=ans.q3===0;
+ let h,b;
+ if(done<3){h='Answer a few more';b='The compass needs at least your gut and your wave.'}
+ else if(gutNo){h='Pass, darling';b='Your sacral said no. As a Generator, that\'s the whole answer. Thank them and keep your energy for the right yes.'}
+ else if(pct>=80&&!wave){h='Hell yes: move';b='Inform the people it affects (your Manifestor side), then sprint.'}
+ else if(pct>=55){h=wave?'Promising: ride the wave first':'Lean yes: tighten the terms';b=wave?'Give it two more nights. If it still glows after a low day, go.':'Make the explicit ask and put the structure in writing before you commit.'}
+ else{h='Not this one, not now';b='Too many misses. Park it in the "maybe in 2028" file.'}
+ const ctx=[`Moon: ${phaseName(age).toLowerCase()}. ${phaseDo(age)}`,`Personal month ${pm}: ${PNAME[pm]}.`];
+ if(rx)ctx.push(`Mercury retrograde until ${rx[1]}: decide, but sign after.`);
+ if(nextL&&nextL.e&&(nextL.d-now)<10*864e5)ctx.push('Eclipse within 10 days: big moves can wait until it passes.');
+ const what=$('#what').value.trim();
+ $('#verdict').innerHTML=`<div class="fine">${what?esc(what):'Your decision'}</div><div class="score">${done?pct:0}%</div><div class="meter"><i style="width:${done?pct:0}%"></i></div><h3>${esc(h)}</h3><p style="margin:0">${esc(b)}</p><ul>${ctx.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><div class="row" style="margin-top:14px"><button class="btn ghost" id="reset">Start over</button></div>`;
+ $('#reset').onclick=()=>{for(const k in ans)delete ans[k];$('#what').value='';save();verdict()};
+}
+function save(){try{localStorage.setItem('oracle-ans',JSON.stringify(ans))}catch(e){}}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;ans[b.dataset.q]=+b.dataset.v;save();verdict()});
+$('#what').addEventListener('input',verdict);
+verdict();
+
+/* ---------- year ---------- */
+const curM=y===2027?now.getMonth():-1;
+$('#yearbar').innerHTML=MONTHS.map((m,i)=>`<div class="${m.e?'e ':''}${m.r?'r':''}"><i style="height:${m.pm/11*100}%"></i>${m.m.slice(0,3)}</div>`).join('');
+$('#months').innerHTML=MONTHS.map((m,i)=>{const c=CARDS[m.c];return `<article class="mo${i===curM||(curM<0&&i===0&&y<2027)?' now':''}" id="m-${i}"><header><h3>${esc(m.m)}</h3><div class="pm">${m.pm}<small>personal month</small></div></header><div class="theme">${esc(m.theme)}</div><ul>${m.sky.map(s=>`<li class="${/eclipse/i.test(s)?'ecl':''}">${esc(s)}</li>`).join('')}</ul><div class="move">${esc(m.move)}</div><div class="card">${c.g} Carry: ${esc(c.n)}</div></article>`}).join('');
+
+/* ---------- moons ---------- */
+$('#moonrows').innerHTML=lun.map(x=>`<tr class="${x.d<now?'past ':''}${x.e?'ecl':''}"><td>${esc(fmtD(x.d))}<br><span class="fine">${esc(fmtT(x.d))}</span></td><td><span class="ph">${x.k==='new'?'●':'○'}</span> ${x.k==='new'?'New':'Full'}${x.e?' · eclipse':''}</td><td>${esc(x.deg)}</td><td>${esc(x.h)}</td><td>${esc(x.rit)}</td></tr>`).join('');
+
+/* ---------- jessica ---------- */
+$('#quotes').innerHTML=QUOTES.map(([q,f])=>`<blockquote><p>${esc(q)}</p><footer>${esc(f)}</footer></blockquote>`).join('');
+$('#grid').innerHTML=GRID.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* ---------- oracle ---------- */
+let reading=[];
+const cardHTML=(c,pos)=>`<div class="oc"><div class="pos">${esc(pos)}</div><div class="glyph">${c.g}</div><h3>${esc(c.n)}</h3><p style="margin:0">${esc(c.m)}</p><div class="act"><b>Do:</b> ${esc(c.a)}</div></div>`;
+function show(list){reading=list;$('#spread').innerHTML=list.map(([c,p])=>cardHTML(c,p)).join('')}
+$('#spread').innerHTML=['Today','The situation','Your path'].map(p=>`<div class="oc back"><div class="glyph">𓋹</div><div>${esc(p)}</div></div>`).join('');
+$('#draw1').onclick=()=>show([[todayCard,'Today\'s card · '+now.toLocaleDateString(undefined,{month:'long',day:'numeric'})]]);
+$('#draw3').onclick=()=>{const p=[...CARDS].sort(()=>Math.random()-.5).slice(0,3);show([[p[0],'What\'s behind you'],[p[1],'What\'s in front of you'],[p[2],'The Isis move']])};
+$('#copy').onclick=async()=>{if(!reading.length){$('#copied').textContent='Pull a card first.';return}const t=reading.map(([c,p])=>`${p}: ${c.n}. ${c.m} Do: ${c.a}`).join('\n');try{await navigator.clipboard.writeText(t);$('#copied').textContent='Copied.'}catch(e){$('#copied').textContent='Copy not allowed here.'}};
+
+/* ---------- notes ---------- */
+$('#notesbody').innerHTML=`
+<p><b>Numerology.</b> From your recorded reading with Jessica Cerato, saved in Google Drive as <a href="https://docs.google.com/document/d/1l4xKC3eXlgLJrLw74f3t3SCbL5T5K8oTRkJ_kOC7gUE/edit">dahlia numerology</a>. Her email in this inbox is the <i>2025 Energy Forecast: Replay + Resources</i> (Dec 5, 2024), forwarded from your personal Gmail. Her monthly forecasts and any 2026 or 2027 reports went to that personal address, which isn't connected here, so they aren't in this page yet. The personal year and month numbers use her method (add every digit of the birthday and the year): 2024 = 2 matches what she told you, so 2027 = 5.</p>
+<p><b>Astrology.</b> Calculated for Feb 28, 1969, 7:30 am Cairo time (UTC+2): Sun 9°27′ Pisces, Moon 23°34′ Cancer, Ascendant 2°19′ Aries, Midheaven 1° Capricorn. Neptune sits on your Ascendant all of 2027, and Saturn is in your first house: a full rebrand year. Uranus is in Gemini (your 3rd house: content, video). Jupiter is in Leo (5th: stage) until about July 27, then Virgo (6th: systems and team).</p>
+<p><b>Human Design.</b> You told me Manifesting Generator, and every MG rule on this page follows that. My quick ephemeris check gives a 4/1 profile (Personality Sun gate 37.4, Design Sun gate 5.1) with the Solar Plexus defined (channel 37-40), which means emotional authority. That same check didn't show a defined Sacral, so please compare with your official chart (Align app or myBodyGraph). If your type reads differently there, tell me and I'll retune the compass.</p>
+<p><b>Moons and eclipses.</b> Computed with the PyEphem astronomy library. Mercury retrograde dates are within about a day.</p>
+<p><b>Isis oracle.</b> Sixteen original cards inspired by Egyptian myth (Isis, Hathor, Sekhmet, Khepri, Sopdet). Today's card is fixed for the day, and spreads are random.</p>`;
+
+addEventListener('claude:export',e=>e.detail.setRows('#moonrows',lun.map(x=>({Date:fmtD(x.d)+' '+fmtT(x.d),Moon:(x.k==='new'?'New':'Full')+(x.e?' (eclipse)':''),Where:x.deg,'In your chart':x.h,Ritual:x.rit}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
