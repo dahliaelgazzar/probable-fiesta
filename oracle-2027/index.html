@@ -31,9 +31,9 @@ nav a:hover,nav a:focus-visible{background:var(--panel);outline:none}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .kicker{color:var(--gold);font-size:15px;margin-bottom:10px}
 .hero p.big{font-size:19px;max-width:56ch;color:var(--soft)}
-.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-top:24px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.stat b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:28px;color:var(--gold);line-height:1.1}
+.stat b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:24px;color:var(--gold);line-height:1.1}
 .stat span{font-size:14px;color:var(--soft)}
 .moonbox{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
 .moonbox svg{width:100%;height:100%}
@@ -80,6 +80,7 @@ input:focus-visible{outline:2px solid var(--teal)}
 .yearbar div i{position:absolute;inset:auto 0 0 0;background:var(--gold);opacity:.7;border-radius:0 0 7px 7px}
 .yearbar div.e{border-color:var(--rose)}
 .yearbar div.r::after{content:"";position:absolute;top:5px;left:50%;width:18px;margin-left:-9px;height:3px;border-radius:2px;background:var(--teal)}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:700px){.seasons{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.sn{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.sn.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.sn b{font-family:Marcellus,serif;font-weight:400;font-size:30px;color:var(--gold)}.sn b i{font-style:normal;color:var(--rose);font-size:22px}.sn span{display:block;font-size:13px;color:var(--soft)}.sn p{margin:6px 0 0;font-size:14px}
 .legend{font-size:13px;color:var(--soft);margin:-12px 0 20px}
 .legend b{color:var(--rose);font-weight:500}.legend em{color:var(--teal);font-style:normal}
 /* moons table */
@@ -134,7 +135,7 @@ footer.end{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px s
 </header>
 
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#codes">Your cosmic codes</a><a href="#compass">Decision compass</a><a href="#year">2027 month by month</a><a href="#moons">Moon calendar</a><a href="#jessica">Jessica's wisdom</a><a href="#oracle">Isis oracle</a><a href="#notes">Sources</a>
+  <a href="#codes">Your cosmic codes</a><a href="#compass">Decision compass</a><a href="#year">2027 month by month</a><a href="#moons">Moon calendar</a><a href="#seasons">Seasons</a><a href="#jessica">Jessica's wisdom</a><a href="#oracle">Isis oracle</a><a href="#notes">Sources</a>
 </div></nav>
 
 <main>
@@ -159,7 +160,7 @@ footer.end{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px s
 
 <section id="year"><div class="wrap">
   <h2>2027 month by month</h2>
-  <p class="lede">Personal Year 5 inside a Universal Year 11. Freedom, travel, reinvention and more visibility than you've had in a decade. The trap Jessica named is impulsiveness, so each month gives you one move to make and one card to carry.</p>
+  <p class="lede">Personal Year 5 inside a Universal Year 11, landing on your valley 5. Freedom, travel, reinvention and more visibility than you've had in a decade. The trap Jessica named is impulsiveness, so each month gives you one move to make and one card to carry.</p>
   <div class="yearbar" id="yearbar" aria-hidden="true"></div>
   <p class="legend">Bar height = personal month number · <b>red outline</b> = eclipse month · <em>teal tick</em> = Mercury retrograde</p>
   <div class="months" id="months"></div>
@@ -171,9 +172,24 @@ footer.end{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px s
   <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Moon</th><th>Where</th><th>In your chart</th><th>Ritual for an event pro</th></tr></thead><tbody id="moonrows"></tbody></table></div>
 </div></section>
 
+<section id="seasons"><div class="wrap">
+  <h2>2027 lands on your valley number. Drop the rope.</h2>
+  <p class="lede">Jessica maps your life in four seasons. Each one has a peak (what you're reaching for) and a valley (your challenge). Your final season began in 2022, with peak 9 and valley 5. A Personal Year 5 sits right on that valley, so 2027 brings your biggest growth and your sneakiest trap in the same year.</p>
+  <div class="seasons" id="seasonbar"></div>
+  <div class="ids" style="margin-top:18px">
+    <div class="id"><div class="t">The trap</div><div class="v">Head vs. heart tug of war</div><p>Your intellect and intuition are equally strong. In a 5 year they'll each want to drive. Jessica's fix: the moment you feel the push-pull, drop the rope, stop the game, thank both and put them on the same side.</p></div>
+    <div class="id"><div class="t">The gift</div><div class="v">Walk the tightrope</div><p>"This is your time to take a chance, to walk the tightrope and show others and yourself what is possible." That's Jessica on your 9 season, and it's your 2027 brief.</p></div>
+    <div class="id"><div class="t">The missing piece</div><div class="v">No 4 in your grid</div><p>Jessica's Jenga image: the bottom middle block is missing. You don't crave structure, but you need it. 2026 (a 4 year) was meant to supply it. Carry those systems into the 5, or the freedom wobbles.</p></div>
+  </div>
+  <h3 style="margin:36px 0 12px">Affirmation for today</h3>
+  <blockquote id="affirm"><p></p><footer>From your Step Into Your Sparkle report. It changes every day.</footer></blockquote>
+  <details><summary>Questions to ponder in 2027, from Jessica</summary><ul id="ponder" style="margin:10px 0 0;padding-left:20px"></ul></details>
+  <details><summary>Suggestions for joy</summary><ul id="joy" style="margin:10px 0 0;padding-left:20px"></ul></details>
+</div></section>
+
 <section id="jessica"><div class="wrap">
   <h2>What Jessica saw in your numbers</h2>
-  <p class="lede">From your one-to-one reading with Jessica Cerato (Pythagorean numbers plus the Cards of Destiny), saved in Drive as "dahlia numerology". These are the lines that still steer the ship in 2027.</p>
+  <p class="lede">From your <i>Step Into Your Sparkle</i> reading with Jessica Cerato (June 19, 2024): Pythagorean numbers plus the Cards of Destiny. These are the lines that still steer the ship in 2027.</p>
   <div class="quotes" id="quotes"></div>
   <details><summary>Your full energy grid, explained</summary>
   <div class="scroll"><table class="stack" style="margin-top:12px"><thead><tr><th>Number</th><th>What it means for you</th><th>2027 use</th></tr></thead><tbody id="grid"></tbody></table></div>
@@ -209,12 +225,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const IDS=[
  {t:'Sun',v:'Pisces 9°',p:'The empath-visionary. You feel the room before you walk in, which is why your activations land.'},
  {t:'Moon',v:'Cancer 23°',p:'Your team is your family. Safety and belonging fuel you; emotional honesty is your power move.'},
- {t:'Rising',v:'Aries 2°',p:'You arrive first and start the fire. Right on the cusp: born before about 7:20 am makes it late Pisces.',f:'Birth-time sensitive'},
+ {t:'Rising',v:'Aries or late Pisces',p:'No exact birth time, so both count. Aries (about 7:20 am or later): you arrive first and start the fire. Pisces (earlier): you lead with presence and vision. Either way, Neptune sits on this point all of 2027: a full reinvention of how the world sees you.',f:'Birth time unknown'},
  {t:'Big signatures',v:'Venus + Saturn in Aries',p:'Bold taste with staying power. Jupiter and Uranus in Libra: luck through partners and wild collabs. Mars in Sagittarius: the stage and the plane ticket.'},
- {t:'Ruling number',v:'10',p:'The hummingbird. The zero is your spiritual sixth sense, so trust what you can feel but can\'t see yet. Built for many eras, not one lane.'},
+ {t:'Ruling number',v:'10 (3/7)',p:'Curious, creative, clever, a seeker. The hummingbird. The zero is your spiritual sixth sense, so trust what you can feel but can\'t see yet. Built for many eras, not one lane.'},
  {t:'Purpose card',v:'10 of Clubs',p:'The card of communication and shared wisdom, and it amplifies your 10. Your job is sharing what you know, out loud and unscripted.'},
  {t:'2027 personal year',v:'5',p:'Freedom, change, movement, visibility. Built on the 4 discipline of 2026. On the March 1 date it reads 6: love and responsibility.'},
- {t:'Life season',v:'Season of 9, since 2022',p:'Your fourth nine-year season. Mirror, lighthouse, potential. You hold the mirror up so emerging pros see what is possible.'},
+ {t:'Life season',v:'Peak 9 · Valley 5, since 2022',p:'Your fourth and final season. Peak 9: teacher, guide, mirror, lighthouse. Valley 5: the push-pull between intellect and intuition. When it starts, drop the rope.'},
  {t:'Human Design',v:'Manifesting Generator',p:'Respond, don\'t initiate cold. Your gut\'s "uh-huh" is the green light. Then inform people before you sprint, and skip steps with joy.'},
  {t:'Profile + authority',v:'4/1 · Emotional',p:'Your network is your net worth (4) and research is your foundation (1). If your Solar Plexus is defined, there is no truth in the now: sleep on big yeses.',f:'Calculated here, confirm on your chart'}
 ];
@@ -286,24 +302,36 @@ const MONTHS=[
 ];
 
 const QUOTES=[
- ['What some might call flightiness is actually your superpower. Society is not your guide; your intuition is.','On your hummingbird 10'],
+ ['You don\'t need to make anyone understand you, that is not your job. Your job is to express your wisdom.','Your 10 (3/7) challenge'],
  ['You must allow people to experience you to get you.','Why video and live beat writing for you'],
- ['You have to ask for what it is you want, and be explicit.','The 8 lesson: people want to help'],
- ['Can I give up good for the potential of great?','On evolving into a new era'],
- ['From the four comes the five. Discipline creates freedom.','Your 2027 recipe, set up in 2026'],
- ['Even if you don\'t see any ships today, don\'t turn off your lighthouse.','The double nines']
+ ['When you WANT (not need) help, you must ask for it. Be explicit.','The 8 lesson: people think you don\'t need it'],
+ ['I give up good for the potential of great.','A year-ahead affirmation'],
+ ['If you feel stuck, just do the opposite of what you have been doing.','Your life as a giant wheel'],
+ ['Many feel the energy of your words long after you say them.','On the people who never tell you'],
+ ['Your biggest lesson has been to trust yourself in order to trust others.','Your energy grid'],
+ ['No one is you. And that is your superpower.','Jessica\'s sign-off']
 ];
 
 const GRID=[
- ['10 (ruling)','Hummingbird energy. The zero adds a strong sixth sense. Many eras, many people.','Pivot without apology; trust hunches you can\'t yet prove.'],
- ['10 of Clubs (purpose)','Communication and shared wisdom. Amplifies your 10.','Speak, teach, host. Unscripted beats edited.'],
- ['Double 9s','The mirror and the lighthouse: you see others\' potential. Shadow: very high expectations.','Mentor emerging pros; celebrate yourself too.'],
- ['Double 2s','Strong intuition, a natural mediator who sees both sides.','Broker partnerships; facilitate the hard conversations.'],
- ['8','Independence. People assume you don\'t need help.','Ask explicitly in March and December, your 8 months.'],
- ['6','The third eye and the Reese\'s cup: combining things others won\'t.','Mash-up formats: tech + wellness + branding in one activation.'],
- ['Empty arrow','The arrow of curiosity, or "find out yourself". Lessons by doing.','Share the risks and failures as content; that\'s your gold.'],
- ['Even mind and heart','Three numbers on the mental plane, three on the emotional.','Let head and heart both vote on big decisions.']
+ ['10 (3/7) ruling','Curious, creative, a seeker who\'s meant to keep moving. Breakthroughs come through your body and nature.','Stuck? Move your body, get outside, or do the opposite.'],
+ ['10 of Clubs (birth card)','Share what you know. A full head that spins; strengths: memory, career success, wit, leadership, mentorship. Values: happiness, wealth, entertainment, family, humor, innovation.','Choose your focus again and again. Zoom out to see the wood for the trees.'],
+ ['Double 9s','Idealism, ambition and responsibility, times two. Critical of self and others in an effort to help.','Mentor emerging pros; go easy on yourself.'],
+ ['Double 2s','Reads people instantly, detects insincerity, sees both sides, a natural mediator.','Trust your first impressions in pitches and hires.'],
+ ['Missing 4','A call for structure and patience you don\'t naturally want.','Keep the 2026 systems running in 2027.'],
+ ['Single 1','Strong orator, except when it\'s about your own feelings.','Tell your own story as confidently as you tell others\'.'],
+ ['Single 6','Deep loyalty; feels responsibility deeply.','Loyalty to your crew, but not at the cost of your seat at the table.'],
+ ['Single 8','Independence, almost to the point of not letting others in.','Ask for help explicitly in March and December, your 8 months.'],
+ ['Arrow of Curiosity (missing 3-5-7)','The "F around and find out" arrow: you must experience it to believe it. Many lessons, meant to be shared.','Turn your risks and lessons into content. That\'s the connector.'],
+ ['Mental + emotional planes','Equally dominant head and heart: more masculine mind, more feminine heart.','Both in the front seat, taking turns driving and navigating.']
 ];
+const SEASONS=[['1995–2003','26–34',3,1,'Pulled in many directions; self-worth is who you are, not what you do.'],['2004–2012','35–43',8,6,'Craving freedom while learning responsibility; watch perfectionism.'],['2013–2021','44–52',11,5,'Confirmation of spiritual purpose; boundaries, patience, integrity.'],['2022 on','53+',9,5,'Go higher: teacher, guide, mirror. Walk the tightrope.']];
+const AFFIRM=['Trusting myself and leading from my intuition clears the path for my highest potential.','I do not judge or criticize my growth, I embrace it.','The wisdom I seek is within me. Inspired action guides me.','I know the truth, and I do not need anyone else to confirm it.','It\'s OK to change my mind.','As my thoughts evolve, I am willing to adjust my beliefs.','I nurture my connection with the unseen parts of me.','I embrace both my inner knowing and my practical reasoning.','I am valuable because of who I am, rather than what I have or what I do.','I take action with full trust in my value system.','I detach from the outcome so that I can focus on the action.','I am willing to be misunderstood by others as long as I understand myself.','I am willing to be vulnerable and ask for help.','I find value in every step on my path.','I give up good for the potential of great.','I own and reflect my ideas confidently.','When I focus on the unseen, opportunities flow with ease and grace.','As my spiritual connection deepens, I become a more powerful mirror of what\'s possible for others.','It\'s ok to feel fulfilled and want more.','I give myself permission to not quantify my life\'s purpose.'];
+const PONDER=['Do I fully realize my present value and capacity?','When do I give away my power?','Can I express my deepest feelings? Why or why not?','How can I best use my creative energy to bring more beauty into the world?','How can I learn to think less and feel more?','How are my boundaries?','Which do I trust more: my heart or my mind?','How well do I trust myself? How well do I trust others?'];
+const JOY=['Write, or free-talk on video: expression is your connection.','Move your body daily. You have so much energy; transmute it.','Choose your battles, and take care of yourself first.','When you meet fear, don\'t back down.','Get outside: garden, nature, ocean.','Do something creative every day.'];
+const UDAY={1:'Fresh potential, new paths. Watch for "show me the receipts" pessimism.',2:'Connection, reflection, intuition. Watch for clinging or keeping score.',3:'Creative, social, celebratory. Watch for scattered overwhelm.',4:'Productive, solid foundations. Watch for avoiding or boredom.',5:'Curious, flowing, ready for anything. Watch for feeling stuck or argumentative.',6:'Trust, invitations, great conversations. Watch for needing to be right.',7:'Deep exhale, clarity, walking the talk. Watch for "why me?"',8:'Momentum, ready to sign on the dotted line. Watch for forcing it.',9:'Breakthrough, graduation, end of a cycle. Watch for ignoring boundaries.'};
+const SUITS=['♥','♣','♦','♠'],RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const dayCard=d=>{const v=55-(2*(d.getMonth()+1)+d.getDate());if(v<=0)return'Joker';return RANKS[(v-1)%13]+SUITS[Math.floor((v-1)/13)]};
+const uDay=d=>{let n=digits(''+d.getFullYear()+(d.getMonth()+1)+d.getDate());while(n>9)n=digits(n);return n};
 
 /* ---------- helpers ---------- */
 const now=new Date();
@@ -333,7 +361,8 @@ const rx=inRx(now);
 const daysTo27=Math.ceil((new Date(2027,0,1)-now)/864e5);
 $('#today').innerHTML=[
  [phaseName(age),phaseDo(age)],
- [`PY ${py} · PM ${pm}`,`Personal year ${py} (${PNAME[py]}), month ${pm}: ${PNAME[pm]}`],
+ [`Day ${uDay(now)} · ${dayCard(now)}`,`Universal day + card. ${UDAY[uDay(now)].split('.')[0]}.`],
+ [`PY ${py} · PM ${pm}`,`Month: ${PNAME[pm]}`],
  [nextL?(nextL.k==='new'?'New':'Full')+' '+nextL.d.toLocaleDateString(undefined,{month:'short',day:'numeric'}):'—',nextL?`Next moon, ${esc(nextL.deg)}${nextL.e?', eclipse':''}`:''],
  rx?['Mercury Rx',`Until ${rx[1]}. Re-do, don't sign.`]:(daysTo27>0?[daysTo27+' days','until your 5 year begins']:[esc(todayCard.n),'Today\'s Isis card'])
 ].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
@@ -367,6 +396,7 @@ const QS=[
  {id:'q4',t:'Does it serve the empowerment mission?',s:'Especially the next generation of event pros.',w:2},
  {id:'q5',t:'Free of transactional vibes or a stakeholder who could bend it?',s:'Jessica\'s 10 of Hearts warning.',w:2},
  {id:'q6',t:'Have I asked explicitly for what I want in it?',s:'Fee, title, support, terms. The 8 lesson.',w:1},
+ {id:'q8',t:'Am I choosing what I WANT, not what I should?',s:'Jessica: you sometimes state what\'s logical or expected instead of your true desire.',w:2},
  {id:'q7',t:'Is there structure under the freedom?',s:'Contract, team, timeline: the 4 that lets the 5 fly.',w:1}
 ];
 const ans={};
@@ -409,6 +439,11 @@ $('#moonrows').innerHTML=lun.map(x=>`<tr class="${x.d<now?'past ':''}${x.e?'ecl'
 $('#quotes').innerHTML=QUOTES.map(([q,f])=>`<blockquote><p>${esc(q)}</p><footer>${esc(f)}</footer></blockquote>`).join('');
 $('#grid').innerHTML=GRID.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
 
+/* ---------- seasons ---------- */
+$('#seasonbar').innerHTML=SEASONS.map((x,i)=>`<div class="sn${i===3?' cur':''}"><span>${esc(x[0])} · age ${esc(x[1])}</span><b>${x[2]} <i>/ ${x[3]}</i></b><span>peak / valley</span><p>${esc(x[4])}</p></div>`).join('');
+$('#affirm p').textContent=AFFIRM[hash(dayKey+'a')%AFFIRM.length];
+$('#ponder').innerHTML=PONDER.map(q=>`<li>${esc(q)}</li>`).join('');
+$('#joy').innerHTML=JOY.map(q=>`<li>${esc(q)}</li>`).join('');
 /* ---------- oracle ---------- */
 let reading=[];
 const cardHTML=(c,pos)=>`<div class="oc"><div class="pos">${esc(pos)}</div><div class="glyph">${c.g}</div><h3>${esc(c.n)}</h3><p style="margin:0">${esc(c.m)}</p><div class="act"><b>Do:</b> ${esc(c.a)}</div></div>`;
@@ -420,8 +455,8 @@ $('#copy').onclick=async()=>{if(!reading.length){$('#copied').textContent='Pull 
 
 /* ---------- notes ---------- */
 $('#notesbody').innerHTML=`
-<p><b>Numerology.</b> From your recorded reading with Jessica Cerato, saved in Google Drive as <a href="https://docs.google.com/document/d/1l4xKC3eXlgLJrLw74f3t3SCbL5T5K8oTRkJ_kOC7gUE/edit">dahlia numerology</a>. Her email in this inbox is the <i>2025 Energy Forecast: Replay + Resources</i> (Dec 5, 2024), forwarded from your personal Gmail. Her monthly forecasts and any 2026 or 2027 reports went to that personal address, which isn't connected here, so they aren't in this page yet. The personal year and month numbers use her method (add every digit of the birthday and the year): 2024 = 2 matches what she told you, so 2027 = 5.</p>
-<p><b>Astrology.</b> Calculated for Feb 28, 1969, 7:30 am Cairo time (UTC+2): Sun 9°27′ Pisces, Moon 23°34′ Cancer, Ascendant 2°19′ Aries, Midheaven 1° Capricorn. Neptune sits on your Ascendant all of 2027, and Saturn is in your first house: a full rebrand year. Uranus is in Gemini (your 3rd house: content, video). Jupiter is in Leo (5th: stage) until about July 27, then Virgo (6th: systems and team).</p>
+<p><b>Numerology.</b> From your <i>Step Into Your Sparkle</i> report (delivered June 19, 2024), your June 2024 <i>Uncommon Denominator</i> journal (source of the universal-day and card-of-the-day method), and the session recording, also saved in Google Drive as <a href="https://docs.google.com/document/d/1l4xKC3eXlgLJrLw74f3t3SCbL5T5K8oTRkJ_kOC7gUE/edit">dahlia numerology</a>. Her email in this inbox is the <i>2025 Energy Forecast: Replay + Resources</i> (Dec 5, 2024), forwarded from your personal Gmail. Her monthly forecasts and any 2026 or 2027 reports went to that personal address, which isn't connected here, so they aren't in this page yet. The personal year and month numbers use her method (add every digit of the birthday and the year): 2024 = 2 matches what she told you, so 2027 = 5.</p>
+<p><b>Astrology.</b> Calculated for Feb 28, 1969, about 7:30 am Cairo time (UTC+2). The exact birth time is unknown, so the rising sign could be Aries or late Pisces: Sun 9°27′ Pisces, Moon 23°34′ Cancer, Ascendant 2°19′ Aries, Midheaven 1° Capricorn. Neptune sits on your Ascendant all of 2027, and Saturn is in your first house: a full rebrand year. Uranus is in Gemini (your 3rd house: content, video). Jupiter is in Leo (5th: stage) until about July 27, then Virgo (6th: systems and team).</p>
 <p><b>Human Design.</b> You told me Manifesting Generator, and every MG rule on this page follows that. My quick ephemeris check gives a 4/1 profile (Personality Sun gate 37.4, Design Sun gate 5.1) with the Solar Plexus defined (channel 37-40), which means emotional authority. That same check didn't show a defined Sacral, so please compare with your official chart (Align app or myBodyGraph). If your type reads differently there, tell me and I'll retune the compass.</p>
 <p><b>Moons and eclipses.</b> Computed with the PyEphem astronomy library. Mercury retrograde dates are within about a day.</p>
 <p><b>Isis oracle.</b> Sixteen original cards inspired by Egyptian myth (Isis, Hathor, Sekhmet, Khepri, Sopdet). Today's card is fixed for the day, and spreads are random.</p>`;
