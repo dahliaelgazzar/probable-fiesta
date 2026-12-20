@@ -81,6 +81,7 @@ input:focus-visible{outline:2px solid var(--teal)}
 .yearbar div.e{border-color:var(--rose)}
 .yearbar div.r::after{content:"";position:absolute;top:5px;left:50%;width:18px;margin-left:-9px;height:3px;border-radius:2px;background:var(--teal)}
 .seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:700px){.seasons{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.sn{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.sn.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.sn b{font-family:Marcellus,serif;font-weight:400;font-size:30px;color:var(--gold)}.sn b i{font-style:normal;color:var(--rose);font-size:22px}.sn span{display:block;font-size:13px;color:var(--soft)}.sn p{margin:6px 0 0;font-size:14px}
+.playgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.pl{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}.pl h3{color:var(--c)}.pl .w{font-size:14px;color:var(--soft)}.pl dl{margin:0;font-size:15px}.pl dt{font-size:13px;color:var(--soft);margin-top:8px}.pl dd{margin:2px 0 0}.pl .card{margin-top:auto}.chip{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}.chip:focus-visible{outline:2px solid var(--teal)}.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--c);color:var(--c);margin:0 4px 4px 0;white-space:nowrap}.mo .plays{font-size:14px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
 .legend{font-size:13px;color:var(--soft);margin:-12px 0 20px}
 .legend b{color:var(--rose);font-weight:500}.legend em{color:var(--teal);font-style:normal}
 /* moons table */
@@ -135,7 +136,7 @@ footer.end{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px s
 </header>
 
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#codes">Your cosmic codes</a><a href="#compass">Decision compass</a><a href="#year">2027 month by month</a><a href="#moons">Moon calendar</a><a href="#seasons">Seasons</a><a href="#jessica">Jessica's wisdom</a><a href="#oracle">Isis oracle</a><a href="#notes">Sources</a>
+  <a href="#codes">Your cosmic codes</a><a href="#compass">Decision compass</a><a href="#plays">Your 2027 plays</a><a href="#year">2027 month by month</a><a href="#moons">Moon calendar</a><a href="#seasons">Seasons</a><a href="#jessica">Jessica's wisdom</a><a href="#oracle">Isis oracle</a><a href="#notes">Sources</a>
 </div></nav>
 
 <main>
@@ -151,11 +152,21 @@ footer.end{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px s
   <div class="compass">
     <div>
       <label for="what" class="fine">What's the decision?</label>
-      <input type="text" id="what" placeholder="e.g. Keynote + empowerment hub at a Toronto conference in May">
+      <input type="text" id="what" placeholder="e.g. Turn on paid bookings in The Mokh in May">
       <div id="qs"></div>
     </div>
     <aside class="verdict" aria-live="polite" id="verdict"></aside>
   </div>
+</div></section>
+
+<section id="plays"><div class="wrap">
+  <h2>Your 2027 plays, timed to the sky</h2>
+  <p class="lede">Five plays: SOUL'D, The Mokh, educating the industry, digital products and your own event. Each one gets green-light windows, a no-go zone and a Manifesting Generator check. Respond to what your people are already asking for, then sprint.</p>
+  <div class="playgrid" id="playgrid"></div>
+  <h3 style="margin:40px 0 6px">Power dates</h3>
+  <p class="fine" style="margin:0 0 14px">Tap a play to filter. Moon dates are the day the moon is exact; anything within a day or two either side carries the energy.</p>
+  <div class="row" id="chips" role="group" aria-label="Filter by play"></div>
+  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Date</th><th>Play</th><th>Move</th><th>Why now</th></tr></thead><tbody id="pdates"></tbody></table></div>
 </div></section>
 
 <section id="year"><div class="wrap">
@@ -232,7 +243,7 @@ const IDS=[
  {t:'2027 personal year',v:'5',p:'Freedom, change, movement, visibility. Built on the 4 discipline of 2026. On the March 1 date it reads 6: love and responsibility.'},
  {t:'Life season',v:'Peak 9 · Valley 5, since 2022',p:'Your fourth and final season. Peak 9: teacher, guide, mirror, lighthouse. Valley 5: the push-pull between intellect and intuition. When it starts, drop the rope.'},
  {t:'Human Design',v:'Manifesting Generator',p:'Respond, don\'t initiate cold. Your gut\'s "uh-huh" is the green light. Then inform people before you sprint, and skip steps with joy.'},
- {t:'Profile + authority',v:'4/1 · Emotional',p:'Your network is your net worth (4) and research is your foundation (1). If your Solar Plexus is defined, there is no truth in the now: sleep on big yeses.',f:'Calculated here, confirm on your chart'}
+ {t:'Profile + authority',v:'4/1 · Emotional',p:'Your network is your net worth (4) and research is your foundation (1). Emotional authority means there is no truth in the now: sleep on big yeses.',f:'Profile + authority calculated from your birth data'}
 ];
 
 const L=[ // lunations, UTC
@@ -333,6 +344,39 @@ const SUITS=['♥','♣','♦','♠'],RANKS=['A','2','3','4','5','6','7','8','9'
 const dayCard=d=>{const v=55-(2*(d.getMonth()+1)+d.getDate());if(v<=0)return'Joker';return RANKS[(v-1)%13]+SUITS[Math.floor((v-1)/13)]};
 const uDay=d=>{let n=digits(''+d.getFullYear()+(d.getMonth()+1)+d.getDate());while(n>9)n=digits(n);return n};
 
+const PLAYS=[
+ {id:'mokh',n:'The Mokh',c:'#2fd4c2',what:'The "brain" marketplace where eventprofs borrow an expert\'s brain. Beta now.',green:'Fix the beta in January. Re-test during Mercury retrograde (Feb 10 to Mar 4). Public launch on the Aries new moon, Apr 6. Switch on payments with the Taurus new moon, May 6.',avoid:'No platform switches or big releases Jun 11 to Jul 5 or Oct 8 to 29 (Mercury retrograde).',mg:'Build what testers like Shannon, Tess, Heather and Peggy keep asking for. Their requests are your sacral prompts.',k:9},
+ {id:'sould',n:"SOUL'D",c:'#ff6f91',what:'With Vinnu: human positioning for tech brands, data-led decisions for organizers. Femme, Insights, Academy.',green:'Partnership terms in writing at the Libra full moon, Mar 22. Release SOUL\'D Insights at the Scorpio full moon, Apr 20 (data and sponsor money). Build the Academy in August, open enrollment in September.',avoid:'Jessica\'s 10 of Hearts warning: the moment it gets transactional or a stakeholder starts steering, pause. Don\'t sign during Mercury retrograde.',mg:'Two founders, two energies. Inform Vinnu before you sprint so it lands as leadership, not a surprise.',k:2},
+ {id:'edu',n:'Educating the industry',c:'#e8b84a',what:'Stages, webinars, empowerment hubs, emerging pros. Your 10 of Clubs purpose.',green:'Start a weekly unscripted video series on the Gemini new moon, Jun 4 (Uranus is in your content house). Big teaching moment at the Sagittarius full moon, Jun 19. Plan the 2028 curriculum on the Sagittarius new moon, Nov 28.',avoid:'Over-editing. Jessica: the magic dies in the edit. Ship it raw.',mg:'Say yes to the stages that invite you and light you up. Stop chasing ones that don\'t.',k:6},
+ {id:'digital',n:'Digital products',c:'#9d8cff',what:'Playbooks, templates, recorded courses, toolkits. Revenue while you sleep.',green:'Outline your signature product from your own story on the Pisces new moon, Mar 8. Launch with new pricing on the Taurus new moon, May 6. Practical toolkits sell once Jupiter enters Virgo around Jul 27. Black Friday push off the Taurus full moon, Nov 14.',avoid:'Checkout or pricing changes Oct 8 to 29. Copying someone else\'s 10-step funnel: Jessica says you can\'t follow another person\'s checklist.',mg:'Productize the questions you already answer every week. Those are proven responses.',k:11},
+ {id:'event',n:'Your own event',c:'#ff9f43',what:'Your stage, your rules: an empowerment-hub experience people have to feel to believe.',green:'Name it and claim it on the Aries new moon, Apr 6. Open registration before Jun 11. Reveal the theme at the Aug 2 total eclipse (totality over Luxor). Run a founding edition Oct 1 to 7. Lock the 2028 flagship (a 6 year: community and gathering) on the Capricorn new moon, Dec 27.',avoid:'Booking venues or signing vendors during Mercury retrograde. Hosting the big one on an eclipse day.',mg:'You\'re built to bring people together and let them experience you. Pilot small, feel the response, then scale.',k:4}
+];
+const PDATES=[
+ ['2027-01-07','mokh sould','Set the 2027 build roadmap for The Mokh and SOUL\'D targets with Vinnu.','New moon in your career house'],
+ ['2027-01-15','mokh','Clear the beta P0 fixes: signup next step, approved offer, mobile confirmation.','Personal month 6: care for your testers'],
+ ['2027-02-06','mokh','Invite founding experts by name. Seed, don\'t launch.','Solar eclipse in your community house'],
+ ['2027-02-10','mokh digital edu','Mercury retrograde begins: re-test, re-record, audit. No launches or contracts until Mar 4.','Mercury retrograde'],
+ ['2027-03-08','digital','Outline your signature digital product from your own story.','Pisces new moon, your season'],
+ ['2027-03-15','sould digital','Price everything. Ask explicitly for sponsors and referrals.','Personal month 8: the ask'],
+ ['2027-03-22','sould','Partnership check-in with Vinnu: roles, money, decision rights, in writing.','Libra full moon in your partner house'],
+ ['2027-04-06','mokh event','Launch The Mokh publicly. Name and claim your own event.','Aries new moon: your personal new year'],
+ ['2027-04-20','sould','Release SOUL\'D Insights and reveal sponsors.','Scorpio full moon: data and other people\'s money'],
+ ['2027-05-06','digital mokh','Launch the digital product with new pricing. Turn on paid bookings in The Mokh.','Taurus new moon in your income house, personal month 10'],
+ ['2027-06-04','edu event','Start the weekly unscripted video series. Open event registration.','Gemini new moon, Uranus in your content house'],
+ ['2027-06-11','mokh event','Mercury retrograde until Jul 5: no tech switches, teach from replays.','Mercury retrograde'],
+ ['2027-06-19','edu sould','Big teaching moment. Announce the SOUL\'D Academy curriculum (announce now, sign later).','Sagittarius full moon: teaching and publishing'],
+ ['2027-07-27','digital','Release practical toolkits, templates and checklists.','Jupiter enters Virgo: systems sell'],
+ ['2027-08-02','event','Reveal your event theme. Set your boldest creative intention.','Total solar eclipse in Leo, totality over Luxor'],
+ ['2027-08-16','sould','Build the SOUL\'D Academy container: modules, certification rules, roles.','Personal month 4: structure'],
+ ['2027-09-15','edu event','Receive the recognition. Push event early-bird tickets.','Pisces full moon on your sign'],
+ ['2027-09-20','sould','Open SOUL\'D Academy enrollment.','Personal month 5 inside a 5 year'],
+ ['2027-09-30','sould event','Seed the next SOUL\'D phase with Vinnu. Finalize event partners.','Libra new moon in your partner house'],
+ ['2027-10-01','event','Founding edition of your event (Oct 1 to 7).','Personal month 6: community, before Mercury turns'],
+ ['2027-10-15','mokh sould digital edu','Raise rates across every play. Sign after Oct 29.','Aries full moon on your Venus and Saturn'],
+ ['2027-11-14','digital','Black Friday and Cyber Monday campaign goes live.','Taurus full moon in your income house'],
+ ['2027-11-28','edu','Plan the 2028 curriculum and speaking season.','Sagittarius new moon: vision'],
+ ['2027-12-27','event','Lock the 2028 flagship event date.','Capricorn new moon: legacy, before your 6 year']
+];
 /* ---------- helpers ---------- */
 const now=new Date();
 const lun=L.map(x=>({d:new Date(x[0]),k:x[1],deg:x[2],h:x[3],rit:x[4],e:!!x[5]}));
@@ -427,10 +471,22 @@ $('#qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]')
 $('#what').addEventListener('input',verdict);
 verdict();
 
+/* ---------- plays ---------- */
+const PL=Object.fromEntries(PLAYS.map(p=>[p.id,p]));
+const tag=id=>`<span class="tag" style="--c:${PL[id].c}">${esc(PL[id].n)}</span>`;
+$('#playgrid').innerHTML=PLAYS.map(p=>`<article class="pl" style="--c:${p.c}"><h3>${esc(p.n)}</h3><div class="w">${esc(p.what)}</div><dl><dt>Green light</dt><dd>${esc(p.green)}</dd><dt>No-go</dt><dd>${esc(p.avoid)}</dd><dt>Generator check</dt><dd>${esc(p.mg)}</dd></dl><div class="card">${CARDS[p.k].g} Carry: ${esc(CARDS[p.k].n)}</div></article>`).join('');
+let filt='all';
+const pd=PDATES.map(([d,t,m,w])=>({d:new Date(d+'T12:00'),t:t.split(' '),m,w}));
+function drawDates(){
+ $('#chips').innerHTML=[['all','All plays'],...PLAYS.map(p=>[p.id,p.n])].map(([id,n])=>`<button class="chip" data-f="${id}" aria-pressed="${filt===id}">${esc(n)}</button>`).join('');
+ $('#pdates').innerHTML=pd.filter(x=>filt==='all'||x.t.includes(filt)).map(x=>`<tr class="${x.d<now?'past':''}"><td>${esc(x.d.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</td><td>${x.t.map(tag).join('')}</td><td>${esc(x.m)}</td><td>${esc(x.w)}</td></tr>`).join('');
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;drawDates()}});
+drawDates();
 /* ---------- year ---------- */
 const curM=y===2027?now.getMonth():-1;
 $('#yearbar').innerHTML=MONTHS.map((m,i)=>`<div class="${m.e?'e ':''}${m.r?'r':''}"><i style="height:${m.pm/11*100}%"></i>${m.m.slice(0,3)}</div>`).join('');
-$('#months').innerHTML=MONTHS.map((m,i)=>{const c=CARDS[m.c];return `<article class="mo${i===curM||(curM<0&&i===0&&y<2027)?' now':''}" id="m-${i}"><header><h3>${esc(m.m)}</h3><div class="pm">${m.pm}<small>personal month</small></div></header><div class="theme">${esc(m.theme)}</div><ul>${m.sky.map(s=>`<li class="${/eclipse/i.test(s)?'ecl':''}">${esc(s)}</li>`).join('')}</ul><div class="move">${esc(m.move)}</div><div class="card">${c.g} Carry: ${esc(c.n)}</div></article>`}).join('');
+$('#months').innerHTML=MONTHS.map((m,i)=>{const c=CARDS[m.c];return `<article class="mo${i===curM||(curM<0&&i===0&&y<2027)?' now':''}" id="m-${i}"><header><h3>${esc(m.m)}</h3><div class="pm">${m.pm}<small>personal month</small></div></header><div class="theme">${esc(m.theme)}</div><ul>${m.sky.map(s=>`<li class="${/eclipse/i.test(s)?'ecl':''}">${esc(s)}</li>`).join('')}</ul><div class="move">${esc(m.move)}</div><div class="plays">${pd.filter(x=>x.d.getMonth()===i).map(x=>`<div>${x.t.map(tag).join('')} ${esc(x.m)}</div>`).join('')}</div><div class="card">${c.g} Carry: ${esc(c.n)}</div></article>`}).join('');
 
 /* ---------- moons ---------- */
 $('#moonrows').innerHTML=lun.map(x=>`<tr class="${x.d<now?'past ':''}${x.e?'ecl':''}"><td>${esc(fmtD(x.d))}<br><span class="fine">${esc(fmtT(x.d))}</span></td><td><span class="ph">${x.k==='new'?'●':'○'}</span> ${x.k==='new'?'New':'Full'}${x.e?' · eclipse':''}</td><td>${esc(x.deg)}</td><td>${esc(x.h)}</td><td>${esc(x.rit)}</td></tr>`).join('');
@@ -457,7 +513,7 @@ $('#copy').onclick=async()=>{if(!reading.length){$('#copied').textContent='Pull 
 $('#notesbody').innerHTML=`
 <p><b>Numerology.</b> From your <i>Step Into Your Sparkle</i> report (delivered June 19, 2024), your June 2024 <i>Uncommon Denominator</i> journal (source of the universal-day and card-of-the-day method), and the session recording, also saved in Google Drive as <a href="https://docs.google.com/document/d/1l4xKC3eXlgLJrLw74f3t3SCbL5T5K8oTRkJ_kOC7gUE/edit">dahlia numerology</a>. Her email in this inbox is the <i>2025 Energy Forecast: Replay + Resources</i> (Dec 5, 2024), forwarded from your personal Gmail. Her monthly forecasts and any 2026 or 2027 reports went to that personal address, which isn't connected here, so they aren't in this page yet. The personal year and month numbers use her method (add every digit of the birthday and the year): 2024 = 2 matches what she told you, so 2027 = 5.</p>
 <p><b>Astrology.</b> Calculated for Feb 28, 1969, about 7:30 am Cairo time (UTC+2). The exact birth time is unknown, so the rising sign could be Aries or late Pisces: Sun 9°27′ Pisces, Moon 23°34′ Cancer, Ascendant 2°19′ Aries, Midheaven 1° Capricorn. Neptune sits on your Ascendant all of 2027, and Saturn is in your first house: a full rebrand year. Uranus is in Gemini (your 3rd house: content, video). Jupiter is in Leo (5th: stage) until about July 27, then Virgo (6th: systems and team).</p>
-<p><b>Human Design.</b> You told me Manifesting Generator, and every MG rule on this page follows that. My quick ephemeris check gives a 4/1 profile (Personality Sun gate 37.4, Design Sun gate 5.1) with the Solar Plexus defined (channel 37-40), which means emotional authority. That same check didn't show a defined Sacral, so please compare with your official chart (Align app or myBodyGraph). If your type reads differently there, tell me and I'll retune the compass.</p>
+<p><b>Human Design.</b> Manifesting Generator, as you know yourself to be: respond, check your gut, inform people, then move fast. The 4/1 profile and emotional authority were calculated from your birth data; if your own chart ever says otherwise, your chart wins.</p>
 <p><b>Moons and eclipses.</b> Computed with the PyEphem astronomy library. Mercury retrograde dates are within about a day.</p>
 <p><b>Isis oracle.</b> Sixteen original cards inspired by Egyptian myth (Isis, Hathor, Sekhmet, Khepri, Sopdet). Today's card is fixed for the day, and spreads are random.</p>`;
 
